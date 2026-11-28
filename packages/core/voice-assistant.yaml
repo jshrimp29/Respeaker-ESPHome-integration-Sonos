@@ -237,6 +237,9 @@ voice_assistant:
     - lambda: id(voice_assistant_phase) = ${voice_assist_not_ready_phase_id};
     - script.execute: control_leds
   on_error:
+    # Send a listen_end event to HA to handle network media player output
+    - homeassistant.event:
+        event: esphome.listen_end
     # Only set the error phase if the error code is different than duplicate_wake_up_detected or stt-no-text-recognized
     # These two are ignored for a better user experience
     - if:
@@ -294,6 +297,11 @@ voice_assistant:
     - lambda: id(voice_assistant_phase) = ${voice_assist_listening_for_command_phase_id};
     - script.execute: control_leds
   on_stt_vad_end:
+    # TODO: Test if this is necessary or if a special handler for stt_text would work
+    # # Send a listen_end event to HA to handle network media player output
+    # This is necessary so that network players can be returned to their pre-listening settings even if there's no STT result (e.g. from esphome.stt_text)
+    - homeassistant.event:
+        event: esphome.listen_end
     - lambda: id(voice_assistant_phase) = ${voice_assist_thinking_phase_id};
     - script.execute: control_leds
   on_intent_progress:
@@ -317,6 +325,11 @@ voice_assistant:
           # Start a script that would potentially enable the stop word if the response is longer than a second
           - script.execute: activate_stop_word_once
   on_tts_end:
+    # TODO: Test if this is necessary or if a special handler for tts_uri would work
+    # Send a listen_end event to HA to handle network media player output
+    # This is necessary so that network players can be returned to their pre-listening settings even if there's no TTS result (e.g. from esphome.tts_uri)
+    - homeassistant.event:
+        event: esphome.listen_end
     - script.execute:
         id: send_tts_uri_event
         tts_uri: !lambda 'return x;'
