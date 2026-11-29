@@ -1,9 +1,71 @@
-# Respeaker ESPHome integration
+# Respeaker ESPHome integration (modified for Sonos)
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/formatbce)
+This repository uses [formatBCE's reSpeaker ESPHome integration](https://github.com/formatBCE/Respeaker-ESPHome-integration) that holds ESPHome firmware that makes Home Assistant voice satellites from Seeed ReSpeaker boards and modifies it slightly for use with the Sonos 'announce' functionality.
 
-This repository holds ESPHome firmware that makes Home Assistant voice satellites from Seeed ReSpeaker boards. All
-devices use one voice satellite core and one release.
+Thanks to [formatBCE](https://github.com/formatBCE) for all his work on the [reSpeaker ESPHome integration](https://github.com/formatBCE/Respeaker-ESPHome-integration).
+
+## Modifications and reasoning
+
+The following modifications were made for use with Sonos 'announce':
+
+- A 'listen end' event was added in two places to designate to Home Assistant when the reSpeaker is finished listening. This is used to end the announcement, which reverts anything playing to its original volume
+- All media output was changed from FLAC to MP3. Sonos' 'announce' functionality doesn't support FLAC
+
+The following modifications were made for off-device functionality and preference:
+
+- Two timer events were added, so that Home Assistant can mimic the timer functionality of the reSpeaker device
+- The "Alexa" wake word was added
+
+## Forked release process
+This section has the steps to sync this repo with the primary, followed by the corresponding code.
+
+1. Reset `main` to the latest included release (e.g. `2026.11.2`)
+2. Sync the fork with the primary repo via Github (https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork)
+3. Sync the tags with the primary repo (https://stackoverflow.com/a/70678097/5438550)
+4. Rebase `main` onto `modifications-for-sonos`
+5. In the forked repo only, merge `modifications-for-sonos` back to `main` (and don't delete the branch!)
+    a. This must be done outside of GitHub, since this is separate from the primary repo (where a PR would be tracked)
+6. Add a tag for the for the merge commit (something that relates to the primary repo's release, like `2026.11.3_sonos.0`)
+7. Push main back to the forked repo
+8. Update the corresponding configuration with the primary repo tag (e.g. `2026.11.3`) and the forked repo tag (e.g. `2026.11.3_sonos.0`)
+
+Below is the code for the above steps, where applicable.
+
+> [!NOTE]
+> The formatting of the code below is for Powershell Core
+
+    # Set the prior and new releases and the version of the forked code, for use below
+    $prior_release = '2026.11.2'
+    $new_release = '2026.11.3'
+    $fork_version = '0'
+
+    # 1. Reset main to the prior release
+    git reset --hard $prior_release
+
+    # 2. Sync the forked repo (on GitHub)
+
+    # 3. Sync tags (assuming `upstream` already exists and points to the primary repo)
+    git fetch --tags upstream
+    git push --tags
+
+    # 4. Update `modifications-for-sonos`
+    git switch modifications-for-sonos
+    git rebase main
+
+    # 5. Merge the changes back to main (creating a merge commit)
+    git switch main
+    git merge modifications-for-sonos --no-ff
+
+    # 6. Add a tag for the Sonos-specific commit
+    git tag -a "$($new_release)_sonos.$($fork_version)" -m "Added modifications tag for corresponding release."
+
+    # 7. Push code and tags to the forked repo
+    git push
+    git push --tags
+
+    # Continue with (8)
+
+The remainder of the original README (as of version 2026.11.3) continues below.
 
 ## Devices
 
