@@ -241,6 +241,9 @@ voice_assistant:
     - lambda: id(voice_assistant_phase) = ${voice_assist_not_ready_phase_id};
     - script.execute: control_leds
   on_error:
+    # Send a listen_end event to HA to handle network media player output
+    - homeassistant.event:
+        event: esphome.listen_end
     # Only set the error phase if the error code is different than duplicate_wake_up_detected or stt-no-text-recognized
     # These two are ignored for a better user experience
     - if:
@@ -298,6 +301,10 @@ voice_assistant:
     - lambda: id(voice_assistant_phase) = ${voice_assist_listening_for_command_phase_id};
     - script.execute: control_leds
   on_stt_vad_end:
+    # Send a listen_end event to HA to handle network media player output
+    # This is necessary so that network players can be returned to their pre-listening settings even if there's no STT result (e.g. from esphome.stt_text)
+    - homeassistant.event:
+        event: esphome.listen_end
     - lambda: id(voice_assistant_phase) = ${voice_assist_thinking_phase_id};
     - script.execute: control_leds
   on_intent_progress:
