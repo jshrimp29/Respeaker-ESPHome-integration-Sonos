@@ -157,6 +157,10 @@ micro_wake_word:
                                 id: external_media_player
                           # Start the voice assistant and play the wake sound, if enabled
                           else:
+                            # Send a listen_start event to HA to specify that the reSpeaker is ready
+                            # This separate event ensures all the on-device cases have been settled before activating the listener
+                            - homeassistant.event:
+                                event: esphome.listen_start
                             # Home Assistant verifies the wake word: light the LEDs now and play
                             # no sound, so the command can follow the wake word.
                             - if:
