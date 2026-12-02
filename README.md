@@ -4,6 +4,9 @@ This repository uses [formatBCE's reSpeaker ESPHome integration](https://github.
 
 Thanks to [formatBCE](https://github.com/formatBCE) for all his work on the [reSpeaker ESPHome integration](https://github.com/formatBCE/Respeaker-ESPHome-integration).
 
+> ![CAUTION]
+> Only `config/respeaker-xvf-satellite-example.yaml` has been modified to use this forked repository (because that's the only device I've been able to test with these changes). The others are unchanged from the [primary repo](https://github.com/formatBCE/Respeaker-ESPHome-integration).
+
 ## Modifications and reasoning
 
 The following modifications were made for use with Sonos 'announce':
