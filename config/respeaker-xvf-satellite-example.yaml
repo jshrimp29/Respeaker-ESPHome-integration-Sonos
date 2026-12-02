@@ -22,6 +22,10 @@ substitutions:
   sonos_modification_ref: 2026.12.4_sonos.0
   respeaker_lite_ref: 2026.12.4
 
+# Disable the internal media player (to stop additional decoding of the response audio)
+voice_assistant:
+  media_player: !remove
+
 packages:
   respeaker:
     url: https://github.com/jshrimp29/Respeaker-ESPHome-integration-Sonos
