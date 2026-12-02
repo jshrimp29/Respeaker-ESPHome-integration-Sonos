@@ -49,7 +49,7 @@ Below is the code for the above steps, where applicable.
 
     # 3. Sync tags (assuming `upstream` already exists and points to the primary repo)
     git fetch --tags upstream
-    git push --tags
+    git push origin --tags
 
     # 4. Update `modifications-for-sonos`
     git switch modifications-for-sonos
@@ -63,8 +63,8 @@ Below is the code for the above steps, where applicable.
     git tag -a "$($new_release)_sonos.$($fork_version)" -m "Added modifications tag for corresponding release."
 
     # 7. Push code and tags to the forked repo
-    git push
-    git push --tags
+    git push origin
+    git push origin --tags
 
     # Continue with (8)
 
