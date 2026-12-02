@@ -33,9 +33,9 @@ packages:
     # IMPORTANT! Set `refresh: never` if using tags for sonos_modification_ref
     # and respeaker_lite_ref! (this warning can be disregarded if each ref is
     # pulled from `main` rather than specific tags)
-    # Because this forked repo is rebased to the primary for each release, once
-    # a new version is released the previous 'sonos' tag will no longer exist,
-    # and if this tried to refresh it would error on a nonexistant tag
+    # Because this forked repo is rebased to the primary for each release (see
+    # README), once a new version is released the previous 'sonos' tag will no
+    # longer exist, and if this tried to refresh it would error on a nonexistant tag
     refresh: never
     files:
       - config/common/respeaker-xvf-satellite-base.yaml
