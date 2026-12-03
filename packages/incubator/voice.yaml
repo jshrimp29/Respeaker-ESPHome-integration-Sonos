@@ -60,7 +60,7 @@ external_components:
     refresh: 0s
   - source:
       type: git
-      url: https://github.com/formatBCE/Respeaker-ESPHome-integration
+      url: https://github.com/jshrimp29/Respeaker-ESPHome-integration-Sonos
       ref: ${respeaker_lite_ref}
     components: [incubator_timer]
     refresh: 0s

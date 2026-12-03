@@ -201,14 +201,14 @@ respeaker_lite:
     internal: false
     id: firmware_version
   firmware:
-    url: https://github.com/formatBCE/Respeaker-ESPHome-integration/raw/${respeaker_lite_ref}/respeaker_lite_i2s_dfu_firmware_48k_v1.1.0.bin
+    url: https://github.com/jshrimp29/Respeaker-ESPHome-integration-Sonos/raw/${respeaker_lite_ref}/respeaker_lite_i2s_dfu_firmware_48k_v1.1.0.bin
     version: "1.1.0"
     md5: 9297155d1bf3eb21a9d4db52a89ea0c6
 
 external_components:
   - source:
       type: git
-      url: https://github.com/formatBCE/Respeaker-ESPHome-integration
+      url: https://github.com/jshrimp29/Respeaker-ESPHome-integration-Sonos
       ref: ${respeaker_lite_ref}
     components:
       - respeaker_lite
