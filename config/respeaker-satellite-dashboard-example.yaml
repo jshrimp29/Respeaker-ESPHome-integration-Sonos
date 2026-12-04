@@ -7,7 +7,7 @@ substitutions:
   respeaker_lite_ref: 2026.12.4
 
 packages:
-  respeaker-satellite: github://formatBCE/Respeaker-ESPHome-integration/config/common/respeaker-satellite-base.yaml@${respeaker_lite_ref}
+  respeaker-satellite: github://jshrimp29/Respeaker-ESPHome-integration-Sonos/config/common/respeaker-satellite-base.yaml@${respeaker_lite_ref}
 
 esphome:
   name: respeaker-satellite

@@ -35,7 +35,7 @@ substitutions:
   respeaker_lite_ref: 2026.12.4
 
 dashboard_import:
-  package_import_url: github://formatBCE/Respeaker-ESPHome-integration/config/common/koala-base.yaml@${respeaker_lite_ref}
+  package_import_url: github://jshrimp29/Respeaker-ESPHome-integration-Sonos/config/common/koala-base.yaml@${respeaker_lite_ref}
   import_full_config: false
 
 wifi:

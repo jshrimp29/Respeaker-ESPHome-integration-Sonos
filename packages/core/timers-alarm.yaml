@@ -297,6 +297,9 @@ script:
   # Script executed when the timer is ringing, to playback sounds.
   - id: ring_timer
     then:
+      # Send an event to ring the timer, for use with external (HA-controlled) timers
+      - homeassistant.event:
+          event: esphome.timer_ringing
       - script.execute: enable_repeat_one
       - script.execute:
           id: play_sound
@@ -318,6 +321,9 @@ script:
   # Script execute when the timer is done ringing, to disable repeat mode.
   - id: disable_repeat
     then:
+      # Send an event to silence the timer, for use with external (HA-controlled) timers
+      - homeassistant.event:
+          event: esphome.timer_silenced
       # Turn off the repeat mode and pause for 0 ms between playlist items/repeats
       - media_player.repeat_off:
           id: external_media_player

@@ -18,13 +18,23 @@ substitutions:
   # Keep the name respeaker_lite_ref. The packages read it to select the
   # components, the firmware, and the sounds. Under another name, they use
   # their own default release.
-  respeaker_lite_ref: 2026.12.4
+  respeaker_lite_ref: 2026.12.4_sonos.0
+
+# Disable the internal media player (to stop additional decoding of the response audio)
+voice_assistant:
+  media_player: !remove
 
 packages:
   respeaker:
-    url: https://github.com/formatBCE/Respeaker-ESPHome-integration
+    url: https://github.com/jshrimp29/Respeaker-ESPHome-integration-Sonos
     ref: ${respeaker_lite_ref}
-    refresh: 1d
+    # IMPORTANT! Set `refresh: never` if using tags for sonos_modification_ref
+    # and respeaker_lite_ref! (this warning can be disregarded if each ref is
+    # pulled from `main` rather than specific tags)
+    # Because this forked repo is rebased to the primary for each release (see
+    # README), once a new version is released the previous 'sonos' tag will no
+    # longer exist, and if this tried to refresh it would error on a nonexistant tag
+    refresh: never
     files:
       - config/common/respeaker-xvf-satellite-base.yaml
 

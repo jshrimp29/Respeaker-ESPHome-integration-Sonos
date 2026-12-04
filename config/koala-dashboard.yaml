@@ -10,7 +10,7 @@ substitutions:
 
 packages:
   koala:
-    url: https://github.com/formatBCE/Respeaker-ESPHome-integration
+    url: https://github.com/jshrimp29/Respeaker-ESPHome-integration-Sonos
     ref: ${respeaker_lite_ref}
     refresh: 1d
     files:

@@ -31,7 +31,7 @@ esphome:
   friendly_name: ${friendly_name}
   project:
     name: formatbce.Respeaker XVF3800 Satellite
-    version: 2026.12.4
+    version: 2026.12.4_sonos.0
 
 esp32:
   board: esp32-s3-devkitc-1
@@ -120,7 +120,7 @@ psram:
 external_components:
   - source:
       type: git
-      url: https://github.com/formatBCE/Respeaker-ESPHome-integration
+      url: https://github.com/jshrimp29/Respeaker-ESPHome-integration-Sonos
       ref: ${respeaker_lite_ref}
     components:
       - respeaker_xvf3800
