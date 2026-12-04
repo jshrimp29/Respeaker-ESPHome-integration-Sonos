@@ -22,7 +22,7 @@ The following modifications were made for off-device functionality and preferenc
 ## Forked release process
 This section has the steps to sync this repo with the primary, followed by the corresponding code.
 
-1. Reset `main` to the latest included release (e.g. `2026.11.2`)
+1. Reset `main` to the latest included release (e.g. `2026.11.2`) and delete all tags (they will be pulled down again below)
 2. Sync the fork with the primary repo via Github (https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork)
 3. Sync the tags with the primary repo (https://stackoverflow.com/a/70678097/5438550)
 4. Rebase `main` onto `modifications-for-sonos`
@@ -42,8 +42,11 @@ Below is the code for the above steps, where applicable.
     $new_release = '2026.11.3'
     $fork_version = '0'
 
-    # 1. Reset main to the prior release
+    # 1. Reset main to the prior release, then delete all tags
     git reset --hard $prior_release
+    # Delete remote tags, then local
+    git tag -l | xargs -n 1 git push --delete origin
+    git tag | xargs git tag -d
 
     # 2. Sync the forked repo (on GitHub)
 
