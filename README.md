@@ -22,10 +22,10 @@ The following modifications were made for off-device functionality and preferenc
 ## Forked release process
 This section has the steps to sync this repo with the primary, followed by the corresponding code.
 
-1. Reset `main` to the latest included release (e.g. `2026.11.2`) and delete all tags (they will be pulled down again below)
-2. Sync the fork with the primary repo via Github (https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork)
+1. Reset `main` to the latest included release (e.g. `2026.11.2`), both locally and on GitHub, and delete all tags (they will be pulled down again below)
+2. Sync the fork with the primary repo via Github (https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork) and pull to local
 3. Sync the tags with the primary repo (https://stackoverflow.com/a/70678097/5438550)
-4. Rebase `main` onto `modifications-for-sonos`
+4. Rebase `main` onto `modifications-for-sonos` (with manual intervention for all merge issues)
 5. In the forked repo only, merge `modifications-for-sonos` back to `main` (and don't delete the branch!)
     a. This must be done outside of GitHub, since this is separate from the primary repo (where a PR would be tracked)
 6. Add a tag for the for the merge commit (something that relates to the primary repo's release, like `2026.11.3_sonos.0`)
@@ -42,13 +42,15 @@ Below is the code for the above steps, where applicable.
     $new_release = '2026.11.3'
     $fork_version = '0'
 
-    # 1. Reset main to the prior release, then delete all tags
+    # 1. Reset main to the prior release and push it to remote, then delete all tags
     git reset --hard $prior_release
+    git push origin -f
     # Delete remote tags, then local
     git tag -l | xargs -n 1 git push --delete origin
     git tag | xargs git tag -d
 
-    # 2. Sync the forked repo (on GitHub)
+    # 2. Sync the forked repo (on GitHub), then pull to local
+    git pull origin
 
     # 3. Sync tags (assuming `upstream` already exists and points to the primary repo)
     git fetch --tags upstream
